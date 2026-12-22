@@ -1,0 +1,277 @@
+{
+ "run": {
+  "date": "2026-12-18",
+  "client": "Claude Code with the Bitquery MCP server (https://mcp.bitquery.io)",
+  "account_period_start_points": 136727,
+  "metering": "MCP points read from account.bitquery.io/api/usage before and after each task; the counter updates 4 to 7 minutes after a call",
+  "end_points": 137254
+ },
+ "tasks": [
+  {
+   "n": 1,
+   "name": "ETH price and 24-hour range",
+   "prompt": "What is ETH's price right now, and its 24-hour high, low and DEX volume?",
+   "plan": "Trading MCP",
+   "first_try": {
+    "calls": [
+     "token_ohlcv(address='', blockchain='ethereum', interval=3600, window=24)",
+     "token_ohlcv(interval=1, window=1)"
+    ],
+    "points": 164,
+    "correct": false,
+    "answer": {
+     "price": 1429.96,
+     "high": 1501.74,
+     "low": 1400.27,
+     "volume_usd": 8359024
+    },
+    "why_wrong": "Native-ETH swaps on Ethereum only; most ETH trades as WETH and on other chains. Volume read $8.4M instead of about $806M."
+   },
+   "retry": {
+    "calls": [
+     "find_currencies('eth')",
+     "currency_ohlcv('bid:eth', 3600, 24)",
+     "currency_ohlcv('bid:eth', 1, 1)"
+    ],
+    "points": 215,
+    "correct": true,
+    "answer": {
+     "price": 1428.32,
+     "price_time": "2026-12-18T07:34:56Z",
+     "high": 1501.14,
+     "low": 1401.47,
+     "volume_usd_24h": 806397585
+    }
+   },
+   "check": {
+    "source": "Coinbase ETH-USD, public API, 07:35 UTC",
+    "price": 1429.66,
+    "high": 1506.6,
+    "low": 1399.25
+   }
+  },
+  {
+   "n": 2,
+   "name": "Hottest Solana token and its biggest buyers",
+   "prompt": "Which Solana token had the most DEX volume in the last hour, not counting SOL or stablecoins, and who were its five biggest buyers?",
+   "plan": "Trading MCP",
+   "first_try": {
+    "calls": [
+     "trending_tokens(solana, window=1h)",
+     "token_dex_venues(group_by=token, 3 tokens)",
+     "top_traders_by_token(GTFS, 1h)"
+    ],
+    "points": 93,
+    "correct": true,
+    "answer": {
+     "token": "GTFS",
+     "mint": "Cz3LEhsv5enHmwomeZG5JUcvNU7rRK52oXkkrm3Tpump",
+     "volume_usd_1h": 26267497,
+     "trades": 30001,
+     "traders": 77,
+     "top10_wallets_each": {
+      "trades": "1,516-1,528",
+      "buy_usd": "about 1.31M",
+      "sell_usd": "about 1.30M"
+     },
+     "top5": [
+      "9LLNVe5aRNNnL4vTkzJaK4Yh5wLjGGj9MYnVUtViJfze",
+      "7sRFc8GgMsfgQoywz3ah962PKs8T6qMirwnwjroXHth6",
+      "EpQ92ZJPv1nmfKNasUw7TMvKmoReTny5RFddAyhM6QTK",
+      "CiRLT6rHhku4kUCbQ1aNMoBdVzTX7pYYabuzRU8GhnvT",
+      "8f6a3SvG6dBbXtZfu9RiVV6ZibTcyWcVPmQsRf6A5UgJ"
+     ]
+    }
+   },
+   "check": {
+    "source": "DexScreener h1 volume across GTFS pools, 07:42 UTC",
+    "volume_usd_1h": 25948282,
+    "rpc": "Solana public RPC: 9LLNVe5a... signed 1,092 successful transactions in the same hour (MCP: 1,528 swaps)"
+   }
+  },
+  {
+   "n": 3,
+   "name": "Profile an Ethereum wallet",
+   "prompt": "Who is 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045, how much ETH does it hold, and who has it traded with in the last 30 days?",
+   "plan": "AI Investigation MCP",
+   "first_try": {
+    "calls": [
+     "labels_for_addresses",
+     "eth_address_flow_summary(after 2026-11-18)",
+     "eth_native_balances(30d)"
+    ],
+    "points": 9,
+    "correct": false,
+    "answer": {
+     "label": "vitalik-buterin (celebrity), 3 sources",
+     "eth": 5.97232205,
+     "received_transfers": 609,
+     "senders": 113,
+     "sent_transfers": 132,
+     "receivers": 9
+    },
+    "why_wrong": "Top counterparties ranked by raw token units: spam airdrops (MONKEY 8.9e31 units) and the VITALIK meme token filled the list."
+   },
+   "retry": {
+    "calls": [
+     "eth_address_flow_summary(currency=ETH)",
+     "labels_for_addresses(8 counterparties)"
+    ],
+    "points": 17,
+    "correct": "partly",
+    "answer": {
+     "eth_moved": "almost none: largest ETH sender 0.083 ETH",
+     "cow_protocol": "0x9008d19f58aabd9ed0d60971565aa8510560ab41 sent the junk tokens (CoW Protocol settlement)"
+    },
+    "missed": "122 of the 132 outgoing transfers were ENS; ENS never reached the top-5 list ranked by units"
+   },
+   "check": {
+    "source": "ethereum-rpc.publicnode.com eth_getBalance; Blockscout token transfers since 2026-11-18",
+    "eth": 5.972322052636644,
+    "out_transfers": 132,
+    "out_receivers": 9,
+    "out_tokens": {
+     "ENS": 122,
+     "VITALIK": 10
+    }
+   }
+  },
+  {
+   "n": 4,
+   "name": "Trace the Bybit hack",
+   "prompt": "Trace the ETH stolen in the Bybit hack: where did it go in the first two hops?",
+   "plan": "AI Investigation MCP",
+   "first_try": {
+    "calls": [
+     "labels_for_addresses(0x47666Fab8bd0Ac7003bce3f5C3585383F09486E2)",
+     "flow_graph(ethereum, hops=2, 2025-02-21..2025-03-15, min_usd=100000)"
+    ],
+    "points": 4,
+    "correct": false,
+    "answer": {
+     "label": "hacker-lazarus-group / bybit-hacker",
+     "hop1_shown": 10,
+     "each": "10,000 ETH, about $27.2M",
+     "hop2": "9 of 10 stopped as hubs"
+    },
+    "why_wrong": "flow_graph keeps 10 edges per node by default: 10 of the 40 hop-one wallets, 100,000 of the 400,000 ETH."
+   },
+   "check": {
+    "source": "Blockscout transactions from the hacker address",
+    "transfers": 40,
+    "each_eth": 10000,
+    "total_eth": 400000
+   },
+   "retry": {
+    "calls": [
+     "flow_graph(ethereum, hops=2, per_node=50, same window)"
+    ],
+    "points": 11,
+    "correct": true,
+    "answer": {
+     "hop1_wallets": 40,
+     "each_eth": 10000,
+     "total_usd": "about $1.09 billion at transfer time",
+     "later": "9 smaller sends of 51-305 ETH on 3 March 2025",
+     "hop2": "39 of the 40 big wallets stopped as hubs: each paid out to too many addresses to expand",
+     "lazarus_labels": "12 hop-one wallets carry hacker-lazarus-group"
+    }
+   }
+  },
+  {
+   "n": 5,
+   "name": "Largest BTC positions on Hyperliquid",
+   "prompt": "Which five accounts hold the largest BTC positions on Hyperliquid, and at what price does each get liquidated?",
+   "plan": "AI Investigation MCP",
+   "first_try": {
+    "calls": [
+     "hyperliquid_largest_positions(BTC, limit 5)"
+    ],
+    "points": 2,
+    "correct": false,
+    "answer": [
+     {
+      "trader": "0x5d2822d7cf7f3aeefa3b92826645b5838b75caca",
+      "side": "long",
+      "size": 1479.59476,
+      "entry": 42926.3,
+      "value_usd": 66043191.71,
+      "leverage": 20
+     },
+     {
+      "trader": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+      "side": "short",
+      "size": -1262.60299,
+      "entry": 46793.4,
+      "value_usd": 56357547.06,
+      "leverage": 30
+     },
+     {
+      "trader": "0x3ff54fd26855db3758d0b5ae7aed47440c47f705",
+      "side": "short",
+      "size": -1133.48775,
+      "entry": 45032.3,
+      "value_usd": 50594359.21,
+      "leverage": 13
+     },
+     {
+      "trader": "0x218a65e21eddeece7a9df38c6bbdd89f692b7da2",
+      "side": "short",
+      "size": -1107.83478,
+      "entry": 71628.9,
+      "value_usd": 49449313.24,
+      "leverage": 8,
+      "isolated": true
+     },
+     {
+      "trader": "0xca4903c207a0df58bf37d4bc8bbc5210726f53c8",
+      "side": "short",
+      "size": -1012.85107,
+      "entry": 53316.8,
+      "value_usd": 45209620.36,
+      "leverage": 40
+     }
+    ],
+    "why_wrong": "No liquidation price: no Hyperliquid tool returns one."
+   },
+   "retry": {
+    "calls": [
+     "hyperliquid_trader_portfolio(section=account) x5"
+    ],
+    "points": 12,
+    "correct": "4 of 5",
+    "method": "Hyperliquid's formula: liq = price - side * margin_available / size / (1 - side/80), margin_available = account value - maintenance margin (cross) or isolated margin - maintenance",
+    "estimates": {
+     "0x5d2822d7cf7f3aeefa3b92826645b5838b75caca": 40988,
+     "0x7fdafde5cfb5465924316eced2d3715494c517d1": 57678,
+     "0x3ff54fd26855db3758d0b5ae7aed47440c47f705": 53462,
+     "0x218a65e21eddeece7a9df38c6bbdd89f692b7da2": 53381,
+     "0xca4903c207a0df58bf37d4bc8bbc5210726f53c8": 62080
+    }
+   },
+   "check": {
+    "source": "api.hyperliquid.xyz clearinghouseState, 08:42 UTC",
+    "liquidation": {
+     "0x5d2822d7cf7f3aeefa3b92826645b5838b75caca": 33633.76,
+     "0x7fdafde5cfb5465924316eced2d3715494c517d1": 57598.63,
+     "0x3ff54fd26855db3758d0b5ae7aed47440c47f705": 53962.09,
+     "0x218a65e21eddeece7a9df38c6bbdd89f692b7da2": 53381.39,
+     "0xca4903c207a0df58bf37d4bc8bbc5210726f53c8": 61997.4
+    }
+   }
+  }
+ ],
+ "summary": {
+  "points_total": 527,
+  "calls_total": 22,
+  "right_first_try": 1,
+  "right_after_retry": "4 of 5 in full; task 3 partly",
+  "points_by_task": {
+   "1": 379,
+   "2": 93,
+   "3": 26,
+   "4": 15,
+   "5": 14
+  }
+ }
+}

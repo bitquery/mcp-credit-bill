@@ -1,0 +1,16 @@
+{
+ "tool": "currency_ohlcv / token_ohlcv",
+ "native_eth_only": {
+  "volume_usd_24h": 8359024,
+  "price": 1429.9554,
+  "high": 1501.7389,
+  "low": 1400.2681
+ },
+ "bid_eth": {
+  "volume_usd_24h": 806397585,
+  "price": 1428.324,
+  "price_time": "2026-12-18T07:34:56Z",
+  "high": 1501.1436,
+  "low": 1401.4677
+ }
+}

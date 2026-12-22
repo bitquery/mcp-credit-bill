@@ -1,0 +1,90 @@
+{
+ "tool": "top_traders_by_token",
+ "token": "GTFS",
+ "mint": "Cz3LEhsv5enHmwomeZG5JUcvNU7rRK52oXkkrm3Tpump",
+ "window": "2026-12-18 06:42-07:42 UTC",
+ "venue": {
+  "volume_usd": 26267497.05,
+  "trades": 30001,
+  "traders": 77,
+  "buyers": 75,
+  "sellers": 73,
+  "pools": 7
+ },
+ "others": {
+  "Christmas": {
+   "volume_usd": 6192142.88,
+   "buyers": 2006,
+   "sellers": 12,
+   "fdv_usd": 62284
+  },
+  "LENS": {
+   "volume_usd": 4344848.85,
+   "buyers": 960,
+   "sellers": 22,
+   "fdv_usd": 83252
+  }
+ },
+ "rows": [
+  {
+   "trader": "9LLNVe5aRNNnL4vTkzJaK4Yh5wLjGGj9MYnVUtViJfze",
+   "trades": 1528,
+   "buy_usd": 1317926.63,
+   "sell_usd": 1310140.85
+  },
+  {
+   "trader": "7sRFc8GgMsfgQoywz3ah962PKs8T6qMirwnwjroXHth6",
+   "trades": 1528,
+   "buy_usd": 1317925.77,
+   "sell_usd": 1310141.0
+  },
+  {
+   "trader": "EpQ92ZJPv1nmfKNasUw7TMvKmoReTny5RFddAyhM6QTK",
+   "trades": 1528,
+   "buy_usd": 1317923.58,
+   "sell_usd": 1310139.81
+  },
+  {
+   "trader": "CiRLT6rHhku4kUCbQ1aNMoBdVzTX7pYYabuzRU8GhnvT",
+   "trades": 1528,
+   "buy_usd": 1317924.37,
+   "sell_usd": 1310137.34
+  },
+  {
+   "trader": "8f6a3SvG6dBbXtZfu9RiVV6ZibTcyWcVPmQsRf6A5UgJ",
+   "trades": 1528,
+   "buy_usd": 1317915.95,
+   "sell_usd": 1310131.88
+  },
+  {
+   "trader": "6HYbFnURkCk2151Kvfy69d2mswXHDSznwAtHwxVXtTww",
+   "trades": 1518,
+   "buy_usd": 1309306.68,
+   "sell_usd": 1301572.74
+  },
+  {
+   "trader": "DvJF4UvANNWtJFsayy49E1ig3b2rQpeSRnbdqKMDnAvu",
+   "trades": 1518,
+   "buy_usd": 1309301.36,
+   "sell_usd": 1301568.52
+  },
+  {
+   "trader": "CkEJ6vKzDmspjRNRnEKymVX7xF15cGsZpEWTceFB8Nkb",
+   "trades": 1518,
+   "buy_usd": 1309287.05,
+   "sell_usd": 1301553.78
+  },
+  {
+   "trader": "DL3DgfS4Z5JBFLX2oogp9vuQW34aLSsY9F83jNivNPBL",
+   "trades": 1518,
+   "buy_usd": 1309287.51,
+   "sell_usd": 1301551.17
+  },
+  {
+   "trader": "GwApkCuKQkx4pvxYp4nfsFC3UEuVdRJZ8mnR52oT8FFp",
+   "trades": 1516,
+   "buy_usd": 1307595.07,
+   "sell_usd": 1299865.59
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "tool": "flow_graph",
+ "seed": "0x47666Fab8bd0Ac7003bce3f5C3585383F09486E2",
+ "wallets": [
+  {
+   "address": "0x36ed3c0213565530c35115d93a80f9c04d94e4cb",
+   "eth": 10000,
+   "shown_first_try": true,
+   "lazarus_label": true,
+   "hub_stop": false
+  },
+  {
+   "address": "0x0e8c1e2881f35ef20343264862a242fb749d6b35",
+   "eth": 10000,
+   "shown_first_try": true,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x1bb0970508316dc735329752a4581e0a4babc6b4",
+   "eth": 10000,
+   "shown_first_try": true,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x40e98feeebad7ddb0f0534ccaa617427ea10187e",
+   "eth": 10000,
+   "shown_first_try": true,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x4c198b3b5f3a4b1aa706dac73d826c2b795ccd67",
+   "eth": 10000,
+   "shown_first_try": true,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x5af75eab6bec227657fa3e749a8bfd55f02e4b1d",
+   "eth": 10000,
+   "shown_first_try": true,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x660bfcea3a5faf823e8f8bf57dd558db034dea1d",
+   "eth": 10000,
+   "shown_first_try": true,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x684d4b58dc32af786bf6d572a792ff7a883428b9",
+   "eth": 10000,
+   "shown_first_try": true,
+   "lazarus_label": true,
+   "hub_stop": true
+  },
+  {
+   "address": "0x8c7235e1a6eef91b980d0fca083347fbb7ee1806",
+   "eth": 10000,
+   "shown_first_try": true,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x9271eddda0f0f2bb7b1a0c712bdf8dbd0a38d1ab",
+   "eth": 10000,
+   "shown_first_try": true,
+   "lazarus_label": true,
+   "hub_stop": true
+  },
+  {
+   "address": "0x959c4ca19c4532c97a657d82d97accbab70e6fb4",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x9ef42873ae015aa3da0c4354aef94a18d2b3407b",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0xbc3e5e8c10897a81b63933348f53f2e052f89a7e",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0xbca02b395747d62626a65016f2e64a20bd254a39",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0xbde2cc5375fa9e0383309a2ca31213f2d6cabcbd",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0xd3c611aed139107dec2294032da3913bc26507fb",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": true,
+   "hub_stop": true
+  },
+  {
+   "address": "0xe69753ddfbedbd249e703eb374452e78dae1ae49",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0xe9bc552fdfa54b30296d95f147e3e0280ff7f7e6",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0xf0a16603289eaf35f64077ba3681af41194a1c09",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": true,
+   "hub_stop": true
+  },
+  {
+   "address": "0x09278b36863be4ccd3d0c22d643e8062d7a11377",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x140c9ab92347734641b1a7c124ffdee58c20c3e3",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x1eb27f136bfe7947f80d6cee3cf0bfdf92b45e57",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x2290937a4498c96effb87b8371a33d108f8d433f",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x23db729908137cb60852f2936d2b5c6de0e1c887",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x30a822cdd2782d2b2a12a08526452e885978fa1d",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x3a21f4e6bbe527d347ca7c157f4233c935779847",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": true,
+   "hub_stop": true
+  },
+  {
+   "address": "0x51e9d833ecae4e8d9d8be17300aee6d3398c135d",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x52207ec7b1b43aa5db116931a904371ae2c1619e",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x6d46bd3aff100f23c194e5312f93507978a6dc91",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": true,
+   "hub_stop": true
+  },
+  {
+   "address": "0x83c7678492d623fb98834f0fbcb2e7b7f5af8950",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0x83ef5e80fad88288f770152875ab0bb16641a09e",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": true,
+   "hub_stop": true
+  },
+  {
+   "address": "0x96244d83dc15d36847c35209bbdc5bdde9bec3d8",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0xaf620e6d32b1c67f3396ef5d2f7d7642dc2e6ce9",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0xb172f7e99452446f18ff49a71bfeecf0873003b4",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0xb4a862a81abb2f952fca4c6f5510962e18c7f1a2",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0xb72334cb9d0b614d30c4c60e2bd12ff5ed03c305",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0xcd1a4a457ca8b0931c3bf81df3cfa227adbdb6e9",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0xcd7ec020121ead6f99855cbb972df502db5bc63a",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0xfa3fcccb897079fd83bfba690e7d47eb402d6c49",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": false,
+   "hub_stop": true
+  },
+  {
+   "address": "0xfc926659dd8808f6e3e0a8d61b20b871f3fa6465",
+   "eth": 10000,
+   "shown_first_try": false,
+   "lazarus_label": true,
+   "hub_stop": true
+  }
+ ],
+ "small_sends_2025_03_03": 9,
+ "seed_out_usd": 1091361994.43,
+ "rows_read": {
+  "first": 295170,
+  "retry": 1220392
+ }
+}
